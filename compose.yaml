@@ -3,12 +3,16 @@ services:
     image: portainer/portainer-ce:latest
     container_name: portainer
     restart: always
+    security_opt:
+      - no-new-privileges:true
+    group_add:
+      - "984"  # docker group GID
     ports:
-      - "9443:9443"   # HTTPS UI
-      - "9000:9000"   # HTTP UI（必要な場合）
-      - "8000:8000"   # Edge Agent 用（使わなければ不要）
+      - "9443:9443"
+      - "9000:9000"
+      - "8000:8000"
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/run/docker.sock:/var/run/docker.sock:ro
       - portainer_data:/data
 
 volumes:
